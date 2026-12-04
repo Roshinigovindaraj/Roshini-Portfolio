@@ -605,7 +605,7 @@ export default function ContactSection() {
             className="mt-5 flex flex-col items-center justify-between gap-2 text-[11px] text-white/80 sm:flex-row"
           >
             <p className="transition-colors duration-200 hover:text-white">
-              &copy; {new Date().getFullYear()} Roshini G. All rights reserved.
+              &copy; 2026 Roshini G. All rights reserved.
             </p>
             <p className="inline-flex items-center gap-1.5 text-white/75 transition-colors duration-200 hover:text-white">
               <m.span
