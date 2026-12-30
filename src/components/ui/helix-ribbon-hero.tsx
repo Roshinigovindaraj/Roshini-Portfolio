@@ -174,7 +174,7 @@ const subscribeReduced = (cb: () => void) => {
   return () => mq?.removeEventListener("change", cb)
 }
 export default function HelixRibbonHero({
-  height = "100svh",
+  height = "100dvh",
   screens = 5,
   greeting = "Hey, I'm",
   name = "Kedhar’",
@@ -599,7 +599,7 @@ export default function HelixRibbonHero({
     >
       {fontHref && <link rel="stylesheet" href={fontHref} />}
       <style>{CSS}</style>
-      <div ref={stageRef} className="hrh-stage" style={{ height, width: "100%" }}>
+      <div ref={stageRef} className="hrh-stage" style={{ height, minHeight: "100dvh", width: "100%" }}>
         <div ref={viewRef} className="hrh-view">
           <div className="hrh-scene">
             <h1 ref={l1Ref} className="hrh-line" style={{ margin: 0, ...(variant === "editorial" ? { visibility: "hidden", pointerEvents: "none" } : {}) }} aria-label={greeting + " " + name}>
