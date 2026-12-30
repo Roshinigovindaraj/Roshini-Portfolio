@@ -205,21 +205,21 @@ export default function ContactSection() {
                     </p>
 
                     {/* Contact Pills */}
-                    <div className="mt-6 flex flex-wrap items-center gap-3 text-sm font-medium">
-                      <div className="group/pill inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-white/10 px-4 py-2.5 text-white backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#800020] hover:shadow-sm">
+                    <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-medium sm:text-sm">
+                      <div className="group/pill inline-flex max-w-full min-w-0 items-center justify-between gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-2.5 text-white backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#800020] hover:shadow-sm sm:gap-2.5 sm:px-4">
                         <a
                           href="mailto:roshini.govindaraj1@gmail.com"
-                          className="flex items-center gap-2"
+                          className="flex min-w-0 flex-1 items-center gap-2"
                         >
                           <Mail className="h-4 w-4 shrink-0 text-[#FFD1DC] transition-colors group-hover/pill:text-[#800020]" aria-hidden="true" />
-                          <span>roshini.govindaraj1@gmail.com</span>
+                          <span className="truncate">roshini.govindaraj1@gmail.com</span>
                         </a>
                         <button
                           type="button"
                           onClick={handleCopyEmail}
                           aria-label="Copy email address"
                           title={copied ? "Copied!" : "Copy email"}
-                          className="inline-flex cursor-pointer items-center text-white/85 transition-colors group-hover/pill:text-[#800020]/80 hover:text-[#800020]"
+                          className="inline-flex shrink-0 cursor-pointer items-center text-white/85 transition-colors group-hover/pill:text-[#800020]/80 hover:text-[#800020]"
                         >
                           {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                         </button>
