@@ -647,9 +647,8 @@ export default function ContactSection() {
                 transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
                 className="inline-flex"
               >
-                <Heart className="h-3.5 w-3.5 text-[#FF94A8]" aria-hidden="true" />
               </m.span>
-              <span>Built with React, Next.js &amp; Tailwind CSS</span>
+
             </p>
           </m.div>
         </div>

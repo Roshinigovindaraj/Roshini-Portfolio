@@ -132,7 +132,7 @@ export function autoProgress(ms: number) {
 }
 // #endregion
 const CSS = [
-  ".hrh-root{position:relative;width:100%;isolation:isolate}",
+  ".hrh-root{position:relative;width:100%;isolation:isolate;background:var(--hrh-bg)}",
   ".hrh-root img{max-width:none;display:block}",
   ".hrh-stage{position:sticky;top:0;overflow:hidden;color:var(--hrh-fg);background:var(--hrh-bg);--hrh-g:clamp(16px,2.2vw,32px);font-family:'Inter Tight',ui-sans-serif,system-ui,sans-serif}",
   ".hrh-view{position:absolute;inset:0;perspective-origin:50% 50%}",
@@ -640,17 +640,17 @@ export default function HelixRibbonHero({
               <path d="M360 12 C240 10, 140 70, 0 120 L360 120 Z" fill="#A32645" />
             </svg>
 
-            <div className="pointer-events-none absolute inset-0 z-3 mx-auto flex max-w-6xl flex-col justify-between px-6 py-12 sm:px-10 lg:px-14">
-              <div className="my-auto flex flex-col items-center justify-center gap-8 lg:flex-row lg:gap-12">
+            <div className="pointer-events-none absolute inset-0 z-3 mx-auto flex max-w-6xl flex-col justify-between px-5 pt-20 pb-4 sm:px-10 sm:py-12 lg:px-14">
+              <div className="my-auto flex flex-col items-center justify-center gap-4 sm:gap-8 lg:flex-row lg:gap-12">
                 {/* Left: PROJECTS + SELECTED WORK */}
                 <div ref={edLeftRef} className="pointer-events-auto group shrink-0 text-center lg:text-left">
-                  <div className="mb-3 flex items-center justify-center gap-4 lg:justify-start">
-                    <span className="text-xs font-bold tracking-[0.22em] text-white uppercase transition-colors duration-300 group-hover:text-[#FFD1DC]">PROJECTS</span>
-                    <span className="h-px w-20 bg-gradient-to-r from-white/70 to-transparent transition-all duration-500 group-hover:w-32 group-hover:from-white" aria-hidden="true" />
+                  <div className="mb-2 flex items-center justify-center gap-4 sm:mb-3 lg:justify-start">
+                    <span className="text-[11px] font-bold tracking-[0.22em] text-white uppercase transition-colors duration-300 group-hover:text-[#FFD1DC] sm:text-xs">PROJECTS</span>
+                    <span className="h-px w-16 bg-gradient-to-r from-white/70 to-transparent transition-all duration-500 group-hover:w-32 group-hover:from-white sm:w-20" aria-hidden="true" />
                   </div>
                   <div
                     className="uppercase leading-[0.88] tracking-tight text-white transition-all duration-300 group-hover:drop-shadow-[0_0_24px_rgba(255,210,220,0.35)]"
-                    style={{ fontFamily: "Anton, Impact, 'Arial Narrow', sans-serif", fontSize: "clamp(3.6rem, 7.6vw, 6.8rem)" }}
+                    style={{ fontFamily: "Anton, Impact, 'Arial Narrow', sans-serif", fontSize: "clamp(2.55rem, 7.6vw, 6.8rem)" }}
                   >
                     <div className="block transition-transform duration-300 group-hover:translate-x-1">{greeting}</div>
                     <div className="block transition-transform duration-300 group-hover:translate-x-2">{name}</div>
@@ -661,10 +661,10 @@ export default function HelixRibbonHero({
                 <div ref={edMidRef} className="pointer-events-auto flex items-center gap-8">
                   <span className="hidden h-36 w-px bg-white/35 lg:block" aria-hidden="true" />
                   <div className="text-center lg:text-left">
-                    <p className="max-w-[260px] font-serif text-lg leading-relaxed text-white/95 sm:text-xl">
+                    <p className="max-w-[270px] font-serif text-sm leading-relaxed text-white/95 sm:max-w-[260px] sm:text-xl">
                       {bio}
                     </p>
-                    <div className="group relative mt-6 inline-flex cursor-pointer items-center gap-2.5 overflow-hidden rounded-full border border-white/60 bg-white/10 px-5 py-2 text-sm font-bold text-white shadow-sm backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:border-white hover:bg-white hover:text-[#800020] hover:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.4)]">
+                    <div className="group relative mt-3.5 inline-flex cursor-pointer items-center gap-2 overflow-hidden rounded-full border border-white/60 bg-white/10 px-4 py-1.5 text-xs font-bold text-white shadow-sm backdrop-blur-xs transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:border-white hover:bg-white hover:text-[#800020] hover:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.4)] sm:mt-6 sm:gap-2.5 sm:px-5 sm:py-2 sm:text-sm">
                       <span
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-500 group-hover:translate-x-full"
@@ -681,7 +681,7 @@ export default function HelixRibbonHero({
 
                 {/* Right: Thinking Character in Soft Wine Circle + Star */}
                 <div ref={edRightRef} className="pointer-events-auto group relative flex shrink-0 cursor-pointer items-center justify-center">
-                  <div className="relative h-64 w-64 sm:h-72 sm:w-72">
+                  <div className="relative h-44 w-44 sm:h-72 sm:w-72">
                     <div className="absolute inset-x-0 bottom-0 top-6 rounded-full border border-white/25 bg-[#A32645]/35 transition-all duration-500 group-hover:scale-105 group-hover:border-white/55 group-hover:bg-[#A32645]/60 group-hover:shadow-[0_0_50px_rgba(255,184,198,0.28)]" aria-hidden="true" />
                     <div className="absolute inset-x-2 bottom-2 top-8 rounded-full border border-dashed border-white/25 animate-[spin_22s_linear_infinite] transition-opacity duration-300 group-hover:border-white/50" aria-hidden="true" />
                     <svg viewBox="0 0 24 24" fill="currentColor" className="absolute top-2 right-2 h-6 w-6 text-white transition-transform duration-500 group-hover:rotate-45 group-hover:scale-125" aria-hidden="true">
@@ -708,13 +708,13 @@ export default function HelixRibbonHero({
               </div>
 
               {/* Bottom Center: SCROLL TO EXPLORE */}
-              <div ref={edFootRef} className="flex flex-col items-center gap-2.5 pb-2">
-                <div className="flex items-center gap-5">
-                  <span className="h-px w-16 bg-gradient-to-r from-transparent to-white/60 sm:w-24" aria-hidden="true" />
-                  <span className="text-xs font-bold tracking-[0.22em] text-white uppercase">{scrollHint}</span>
-                  <span className="h-px w-16 bg-gradient-to-l from-transparent to-white/60 sm:w-24" aria-hidden="true" />
+              <div ref={edFootRef} className="flex flex-col items-center gap-1.5 pb-1 sm:gap-2.5 sm:pb-2">
+                <div className="flex items-center gap-3 sm:gap-5">
+                  <span className="h-px w-10 bg-gradient-to-r from-transparent to-white/60 sm:w-24" aria-hidden="true" />
+                  <span className="whitespace-nowrap text-[10px] font-bold tracking-[0.2em] text-white uppercase sm:text-xs sm:tracking-[0.22em]">{scrollHint}</span>
+                  <span className="h-px w-10 bg-gradient-to-l from-transparent to-white/60 sm:w-24" aria-hidden="true" />
                 </div>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-white animate-bounce" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 text-white animate-bounce sm:h-5 sm:w-5" aria-hidden="true">
                   <polyline points="7 6 12 11 17 6" />
                   <polyline points="7 13 12 18 17 13" />
                 </svg>
@@ -831,7 +831,7 @@ export default function HelixRibbonHero({
           })}
         </div>
         {variant === "editorial" && openFolderIdx !== null && tiles[openFolderIdx] && (
-          <div className="absolute inset-0 z-30 flex flex-col overflow-y-auto bg-[#800020]/95 px-4 pt-20 pb-8 backdrop-blur-md sm:px-8 sm:py-8">
+          <div className="absolute inset-0 z-30 flex flex-col overflow-y-auto bg-[#800020]/95 px-4 pt-20 pb-16 backdrop-blur-md sm:px-8 sm:py-8">
             <div className="mx-auto my-auto w-full max-w-6xl">
               <div className="mb-6 text-center">
                 <span className="text-[11px] font-bold tracking-[0.24em] text-white/75 uppercase">
