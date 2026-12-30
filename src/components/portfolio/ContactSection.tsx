@@ -88,6 +88,35 @@ export default function ContactSection() {
     window.setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleBurnedChange = (nextBurned: boolean) => {
+    setBurned(nextBurned);
+    if (nextBurned) {
+      const lines = [
+        name.trim() ? `Name: ${name.trim()}` : null,
+        email.trim() ? `Email: ${email.trim()}` : null,
+        subject.trim() ? `Subject: ${subject.trim()}` : null,
+        message.trim() ? `Message: ${message.trim()}` : null,
+      ].filter(Boolean);
+      const text = lines.length
+        ? `Hi Roshini,\n${lines.join("\n")}`
+        : "Hi Roshini, I'd like to connect regarding an opportunity.";
+      const whatsappUrl = `https://wa.me/917418836182?text=${encodeURIComponent(text)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    }
+  };
+
+  const handleAnchorClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    if (!href.startsWith("#")) return;
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
+    }
+  };
+
   const handleRestore = () => {
     setBurned(false);
     setName("");
@@ -221,7 +250,7 @@ export default function ContactSection() {
                 <div className="bg-white lg:flex-1">
                   <BurnConfirm
                     burned={burned}
-                    onBurnedChange={setBurned}
+                    onBurnedChange={handleBurnedChange}
                     holdMs={1200}
                     burnMs={2600}
                     restoreMs={1600}
@@ -477,6 +506,8 @@ export default function ContactSection() {
                   <m.a
                     key={item.name}
                     href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label={item.name}
                     title={item.name}
                     initial={prefersReduced ? undefined : { opacity: 0, y: 12 }}
@@ -509,7 +540,7 @@ export default function ContactSection() {
               >
                 {[
                   { label: "Home", href: "#top", Icon: Home },
-                  { label: "Experience", href: "#experience", Icon: TrendingUp },
+                  { label: "Experience", href: "#journal", Icon: TrendingUp },
                   { label: "About", href: "#about", Icon: User },
                   { label: "Skills", href: "#skills", Icon: Lightbulb },
                   { label: "Resume", href: "/resume", Icon: FileText, isRoute: true },
@@ -533,6 +564,7 @@ export default function ContactSection() {
                     <m.a
                       key={item.label}
                       href={item.href}
+                      onClick={(e) => handleAnchorClick(e, item.href)}
                       initial={prefersReduced ? undefined : { opacity: 0, y: 8 }}
                       whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "-40px" }}
@@ -567,6 +599,7 @@ export default function ContactSection() {
               <div className="mt-5 flex items-center gap-3">
                 <a
                   href="#contact"
+                  onClick={(e) => handleAnchorClick(e, "#contact")}
                   className="group inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-xs font-semibold text-white shadow-[0_0_20px_rgba(255,100,130,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#800020]"
                 >
                   <span>Send a Message</span>
@@ -575,6 +608,7 @@ export default function ContactSection() {
 
                 <m.a
                   href="#top"
+                  onClick={(e) => handleAnchorClick(e, "#top")}
                   aria-label="Back to top"
                   title="Back to top"
                   whileHover={prefersReduced ? undefined : { y: -4, scale: 1.06 }}

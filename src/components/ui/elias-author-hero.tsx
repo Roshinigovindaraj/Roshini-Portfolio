@@ -115,9 +115,9 @@ const HeroThemeContext = createContext<HeroThemeContextValue>({
   theme: 'light',
   step: 0,
   activeHref: '#top',
-  setActiveHref: () => {},
+  setActiveHref: () => { },
   hoveredHref: null,
-  setHoveredHref: () => {},
+  setHoveredHref: () => { },
 })
 const useHeroTheme = () => useContext(HeroThemeContext).theme
 const useHeroThemeState = () => useContext(HeroThemeContext)
@@ -343,22 +343,22 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
         </m.p>
       </div>
       <div className='pointer-events-none absolute inset-0 flex items-center justify-center'>
-        <svg viewBox='0 23 1000 414' className='ea-splash-name font-ea-display font-black'>
+        <svg viewBox='-80 23 1160 414' className='ea-splash-name font-ea-display font-black'>
           <defs>
             <clipPath id={wipeId}>
-              <m.rect x={0} y={0} width={1000} height={440} style={{ originX: 0 }} initial={{ scaleX: 0 }} animate={tracing ? { scaleX: 1 } : undefined} transition={{ delay: SPLASH.drawAt, duration: SPLASH.drawDuration, ease: EASE }} />
+              <m.rect x={-80} y={0} width={1160} height={440} style={{ originX: 0 }} initial={{ scaleX: 0 }} animate={tracing ? { scaleX: 1 } : undefined} transition={{ delay: SPLASH.drawAt, duration: SPLASH.drawDuration, ease: EASE }} />
             </clipPath>
             <clipPath id={clipId}>
               <m.circle cx={0} cy={230} r={FLOOD.fromRadius} initial={{ x: -260, scale: 1 }} animate={tracing ? { x: 500, scale: FLOOD.toRadius / FLOOD.fromRadius } : undefined} transition={{ delay: SPLASH.floodAt, duration: SPLASH.floodDuration, ease: SWEEP_EASE }} />
             </clipPath>
           </defs>
           <g clipPath={`url(#${wipeId})`} filter='url(#ea-ink-outline)' textAnchor='middle'>
-            <text x={500} y={255} fontSize={300} letterSpacing='0.02em' fill='#FFFFFF'>{NAME.first.toUpperCase()}</text>
-            <text x={500} y={424} fontSize={196} letterSpacing='0.02em' fill='rgba(255, 255, 255, 0.8)'>{NAME.last.toUpperCase()}</text>
+            <text x={500} y={245} fontSize={215} letterSpacing='0.02em' fill='#FFFFFF'>{NAME.first.toUpperCase()}</text>
+            <text x={500} y={415} fontSize={165} letterSpacing='0.02em' fill='rgba(255, 255, 255, 0.8)'>{NAME.last.toUpperCase()}</text>
           </g>
           <g clipPath={`url(#${clipId})`} textAnchor='middle'>
-            <text x={500} y={255} fontSize={300} letterSpacing='0.02em' fill='#FFFFFF'>{NAME.first.toUpperCase()}</text>
-            <text x={500} y={424} fontSize={196} letterSpacing='0.02em' fill='rgba(255, 255, 255, 0.8)'>{NAME.last.toUpperCase()}</text>
+            <text x={500} y={245} fontSize={215} letterSpacing='0.02em' fill='#FFFFFF'>{NAME.first.toUpperCase()}</text>
+            <text x={500} y={415} fontSize={165} letterSpacing='0.02em' fill='rgba(255, 255, 255, 0.8)'>{NAME.last.toUpperCase()}</text>
           </g>
         </svg>
       </div>
@@ -389,9 +389,18 @@ const HeroNavbar = () => {
   const currentHighlight = hoveredHref ?? activeHref
 
   return (
-    <header className='ea-wrap relative'>
-      <nav aria-label='Main' className='flex h-20 items-center justify-between gap-4'>
-        <div className='flex items-center gap-6 sm:gap-8'>
+    <>
+      <header
+        className={cn(
+          'fixed inset-x-0 top-0 z-40 border-b backdrop-blur-md transition-colors duration-300 md:relative md:inset-auto md:z-30',
+          isWine
+            ? 'border-white/15 bg-[#800020]/95 shadow-[0_6px_22px_-12px_rgba(0,0,0,0.45)]'
+            : 'border-[#E9DADD] bg-white/95 shadow-[0_6px_22px_-12px_rgba(128,0,32,0.16)]'
+        )}
+      >
+        <div className='ea-wrap'>
+          <nav aria-label='Main' className='flex h-16 items-center justify-between gap-4 sm:h-20'>
+            <div className='flex items-center gap-3.5 sm:gap-8'>
           <m.a
             href={BRAND.href}
             aria-label='Roshini G Home'
@@ -408,7 +417,7 @@ const HeroNavbar = () => {
               <span className='-ml-1.5 translate-y-1.5 text-[1.75rem]'>G</span>
             </m.span>
           </m.a>
-          <m.div className={cn('hidden items-center gap-2 text-xs font-medium tracking-wide sm:flex', isWine ? 'text-[#F8EDF1]' : 'text-[#242124]')} initial={{ opacity: 0 }} animate={started ? { opacity: 1 } : undefined} transition={reveal(reduceMotion, MOTION.delays.nav + 0.3, 0.8)}>
+          <m.div className={cn('flex items-center gap-2 whitespace-nowrap border-l pl-3.5 text-xs font-medium tracking-wide sm:border-l-0 sm:pl-0', isWine ? 'border-white/25 text-[#F8EDF1]' : 'border-[#E9DADD] text-[#242124]')} initial={{ opacity: 0 }} animate={started ? { opacity: 1 } : undefined} transition={reveal(reduceMotion, MOTION.delays.nav + 0.3, 0.8)}>
             <span className='relative flex h-2 w-2' aria-hidden>
               {!reduceMotion && <span className={cn('absolute inline-flex h-full w-full animate-ping rounded-full opacity-60', isWine ? 'bg-white' : 'bg-[#800020]')} />}
               <span className={cn('relative inline-flex h-2 w-2 rounded-full', isWine ? 'bg-white' : 'bg-[#800020]')} />
@@ -461,7 +470,7 @@ const HeroNavbar = () => {
         </ul>
 
         <div className='flex items-center gap-3'>
-          <m.div initial={{ opacity: 0, y: 8 }} animate={started ? { opacity: 1, y: 0 } : undefined} transition={reveal(reduceMotion, MOTION.delays.nav + 0.35, 0.8)}>
+          <m.div className='hidden md:block' initial={{ opacity: 0, y: 8 }} animate={started ? { opacity: 1, y: 0 } : undefined} transition={reveal(reduceMotion, MOTION.delays.nav + 0.35, 0.8)}>
             {NAV_CTA && (
               <m.a
                 href={NAV_CTA.href}
@@ -485,11 +494,11 @@ const HeroNavbar = () => {
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             className={cn(
-              'inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors md:hidden',
-              isWine ? 'border-white/30 text-white hover:border-white' : 'border-[#E9DADD] text-[#800020] hover:border-[#800020]'
+              'inline-flex h-10 w-10 items-center justify-center rounded-lg transition-colors md:hidden',
+              isWine ? 'text-white hover:bg-white/10' : 'text-[#800020] hover:bg-[#FAF2F4]'
             )}
           >
-            <span className='text-sm font-semibold'>{mobileOpen ? '✕' : '☰'}</span>
+            <span className='text-xl leading-none font-normal'>{mobileOpen ? '✕' : '☰'}</span>
           </button>
         </div>
       </nav>
@@ -508,7 +517,15 @@ const HeroNavbar = () => {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    onClick={() => { setActiveHref(link.href); setMobileOpen(false) }}
+                    onClick={e => {
+                      setActiveHref(link.href)
+                      setMobileOpen(false)
+                      const target = document.querySelector(link.href)
+                      if (target) {
+                        e.preventDefault()
+                        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
+                      }
+                    }}
                     className={cn(
                       'block rounded-lg px-3 py-2 font-serif text-base font-medium transition-colors',
                       activeHref === link.href ? 'bg-[#FAF2F4] text-[#800020]' : 'text-[#211719] hover:bg-[#FAF2F4] hover:text-[#800020]'
@@ -522,7 +539,10 @@ const HeroNavbar = () => {
           </m.div>
         )}
       </AnimatePresence>
-    </header>
+        </div>
+      </header>
+      <div aria-hidden className='h-16 md:hidden' />
+    </>
   )
 }
 
@@ -611,15 +631,22 @@ const AuthorIntro = ({ titleX, titleY }: AuthorIntroProps) => {
         </m.p>
       </AnimatePresence>
       <m.div
-        className='mt-5 flex flex-wrap items-center gap-2.5'
+        className='mt-5 grid grid-cols-2 items-center gap-2.5 sm:flex sm:flex-wrap'
         initial={{ opacity: 0, transform: 'translateY(10px)' }}
         animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
         transition={reveal(reduceMotion, start + 0.5, 0.9)}
       >
         <a
           href='#projects'
+          onClick={e => {
+            const target = document.querySelector('#projects')
+            if (target) {
+              e.preventDefault()
+              target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
+            }
+          }}
           className={cn(
-            'group inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-medium shadow-sm transition-all duration-200 hover:-translate-y-0.5',
+            'group inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-medium shadow-sm transition-all duration-200 hover:-translate-y-0.5 sm:rounded-lg sm:py-2',
             isWine ? 'bg-white text-[#800020] hover:bg-[#F8EDF1]' : 'bg-[#800020] text-white hover:bg-[#5B0018]'
           )}
         >
@@ -629,7 +656,7 @@ const AuthorIntro = ({ titleX, titleY }: AuthorIntroProps) => {
         <a
           href='#about'
           className={cn(
-            'inline-flex items-center justify-center rounded-lg border px-4 py-2 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5',
+            'inline-flex items-center justify-center rounded-full border px-4 py-2.5 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 sm:rounded-lg sm:py-2',
             isWine
               ? 'border-white/40 bg-transparent text-white hover:border-white'
               : 'border-[#800020]/30 bg-white text-[#242124] hover:border-[#800020] hover:text-[#800020]'
@@ -640,7 +667,7 @@ const AuthorIntro = ({ titleX, titleY }: AuthorIntroProps) => {
         <Link
           href='/resume'
           className={cn(
-            'group inline-flex items-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5',
+            'group col-span-2 inline-flex items-center justify-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 sm:col-span-1 sm:rounded-lg sm:py-2',
             isWine
               ? 'border-white/40 bg-white/10 text-white hover:border-white hover:bg-white/20'
               : 'border-[#800020]/30 bg-[#800020]/5 text-[#800020] hover:border-[#800020] hover:bg-[#800020]/10'
@@ -676,23 +703,30 @@ const ScratchProjectCard = ({ start }: { start: number }) => {
     my.set(clientY - rect.top)
   }
 
-  const handleEnter = (clientX: number, clientY: number) => {
-    if (reduceMotion) return
-    updatePos(clientX, clientY)
+  const handleEnter = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (reduceMotion || e.pointerType !== 'mouse') return
+    updatePos(e.clientX, e.clientY)
     sx.jump(mx.get())
     sy.jump(my.get())
     setHovered(true)
     mr.set(135)
   }
 
-  const handleMove = (clientX: number, clientY: number) => {
-    if (reduceMotion) return
-    updatePos(clientX, clientY)
+  const handleMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (reduceMotion || e.pointerType !== 'mouse') return
+    updatePos(e.clientX, e.clientY)
   }
 
   const handleLeave = () => {
     setHovered(false)
     mr.set(0)
+  }
+
+  const scrollToProjects = () => {
+    const target = document.querySelector('#projects')
+    if (target) {
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
+    }
   }
 
   return (
@@ -702,11 +736,12 @@ const ScratchProjectCard = ({ start }: { start: number }) => {
       animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
       transition={reveal(reduceMotion, start, 0.9)}
       whileHover={reduceMotion ? undefined : { y: -3 }}
-      onPointerEnter={e => handleEnter(e.clientX, e.clientY)}
-      onPointerMove={e => handleMove(e.clientX, e.clientY)}
+      onPointerEnter={handleEnter}
+      onPointerMove={handleMove}
       onPointerLeave={handleLeave}
+      onClick={scrollToProjects}
       className={cn(
-        'group relative overflow-hidden rounded-2xl border p-5 shadow-[0_12px_32px_-16px_rgba(128,0,32,0.14)] transition-colors duration-300 sm:p-6',
+        'group pointer-events-auto relative cursor-pointer overflow-hidden rounded-2xl border p-5 shadow-[0_12px_32px_-16px_rgba(128,0,32,0.14)] transition-colors duration-300 sm:p-6',
         isWine
           ? 'border-white/40 bg-gradient-to-br from-[#FAF2F4] to-[#E9C9D1]'
           : 'border-[#E9DADD] bg-[#FAF7F7] hover:border-[#800020]/45'
@@ -722,6 +757,11 @@ const ScratchProjectCard = ({ start }: { start: number }) => {
           </p>
           <a
             href='#projects'
+            onClick={e => {
+              e.preventDefault()
+              e.stopPropagation()
+              scrollToProjects()
+            }}
             className='mt-4 inline-flex items-center gap-1.5 border-b border-[#800020] pb-0.5 text-xs font-semibold text-[#800020] transition-opacity hover:opacity-75'
           >
             <span>View Project</span>
@@ -907,11 +947,10 @@ const SocialLinks = () => {
               whileHover={reduceMotion ? undefined : { y: -3, scale: 1.18 }}
               whileTap={reduceMotion ? undefined : { scale: 0.92 }}
               transition={{ type: 'spring', stiffness: 380, damping: 20 }}
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-200 ${
-                isWine
-                  ? 'text-white hover:bg-white/15'
-                  : 'text-[#800020] hover:bg-[#800020]/10'
-              }`}
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-200 ${isWine
+                ? 'text-white hover:bg-white/15'
+                : 'text-[#800020] hover:bg-[#800020]/10'
+                }`}
             >
               <SocialIcon label={link.label} />
             </m.a>
@@ -1232,10 +1271,10 @@ const HeroSection = () => {
                   reduceMotion
                     ? { duration: 0 }
                     : {
-                        opacity: { duration: 0.8, delay: Math.max(0, delays.portrait - 0.1) },
-                        scale: { duration: 5.5, repeat: Infinity, ease: 'easeInOut' },
-                        y: { duration: 5.5, repeat: Infinity, ease: 'easeInOut' },
-                      }
+                      opacity: { duration: 0.8, delay: Math.max(0, delays.portrait - 0.1) },
+                      scale: { duration: 5.5, repeat: Infinity, ease: 'easeInOut' },
+                      y: { duration: 5.5, repeat: Infinity, ease: 'easeInOut' },
+                    }
                 }
                 className={cn(
                   'ea-circle-ball pointer-events-none rounded-full',
@@ -1331,11 +1370,11 @@ const HeroSection = () => {
                       reduceMotion
                         ? undefined
                         : {
-                            y: [0, -8, 0],
-                            scale: [0.8, 1.25, 0.8],
-                            opacity: [0.35, 1, 0.35],
-                            rotate: [0, 45, 0],
-                          }
+                          y: [0, -8, 0],
+                          scale: [0.8, 1.25, 0.8],
+                          opacity: [0.35, 1, 0.35],
+                          rotate: [0, 45, 0],
+                        }
                     }
                     transition={{
                       duration: 3.2 + idx * 0.35,
@@ -1351,6 +1390,18 @@ const HeroSection = () => {
                   </m.svg>
                 ))}
               </div>
+              {!composition && IMAGES.portrait && (
+                <CharacterPoseTransition
+                  poseIndex={pendulum.poseIndex}
+                  started={started}
+                  reduceMotion={!!reduceMotion}
+                  delay={delays.portrait}
+                  alt={IMAGES.portrait.alt}
+                  width={IMAGES.portrait.width}
+                  height={IMAGES.portrait.height}
+                  onTap={() => setPoseStep(prev => prev + 1)}
+                />
+              )}
             </div>
             <AuthorIntro titleX={firstX} titleY={firstY} />
             <RightShowcase />
@@ -1389,8 +1440,8 @@ const HeroSection = () => {
           {renderHeroLayer('wine')}
         </m.div>
 
-        {/* Synchronized Character Pose Layer (above wipe layers) */}
-        {IMAGES.portrait && (
+        {/* Synchronized Character Pose Layer (above wipe layers on desktop) */}
+        {IMAGES.portrait && composition && (
           <div className='pointer-events-none absolute inset-0 z-20 flex flex-col'>
             <div className='h-20 shrink-0' aria-hidden />
             <div className='ea-wrap ea-stage flex-1'>
@@ -1510,11 +1561,11 @@ const BLOCK_CSS = `
 }
 .ea-cta:focus-visible{border-color:var(--color-ea-ink);color:var(--color-ea-page);outline:2px solid var(--color-ea-accent);outline-offset:3px;}
 .ea-cta:focus-visible::before{transform:scale(14);}
-.ea-stage{padding-block:12px 40px;}
-.ea-canvas{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'figure''intro''right''socials';row-gap:32px;}
-.ea-figure{grid-area:figure;position:relative;min-height:400px;container-type:inline-size;}
-.ea-circle-ball{position:absolute;z-index:0;top:50%;left:50%;width:260px;height:260px;margin:-130px 0 0 -130px;}
-.ea-orbit{position:absolute;z-index:0;top:50%;left:50%;width:330px;height:330px;margin:-165px 0 0 -165px;}
+.ea-stage{padding-block:32px 96px;}
+.ea-canvas{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'intro''socials''figure''right';row-gap:22px;}
+.ea-figure{grid-area:figure;position:relative;min-height:290px;overflow:hidden;container-type:inline-size;}
+.ea-circle-ball{position:absolute;z-index:0;top:50%;left:50%;width:230px;height:230px;margin:-115px 0 0 -115px;}
+.ea-orbit{position:absolute;z-index:0;top:50%;left:50%;width:300px;height:300px;margin:-150px 0 0 -150px;}
 .ea-right{grid-area:right;}
 .ea-layer{display:contents;}
 .ea-ink-first,.ea-ink-last{color:var(--color-ea-accent);filter:url(#ea-ink-outline);}
@@ -1526,8 +1577,8 @@ const BLOCK_CSS = `
 .ea-letter-mask{clip-path:inset(var(--ea-mask-top) -0.25em var(--ea-mask-bottom) -0.25em);}
 .ea-name-first{font-size:27.4cqw;margin-left:-0.039em;}
 .ea-name-last{align-self:flex-end;font-size:22.3cqw;margin-right:-0.05em;}
-.ea-figure::after{content:'';display:block;width:64cqw;height:60cqw;margin:3cqw 0 0 auto;border-radius:10px 10px 0 0;background:var(--color-ea-paper);}
-.ea-portrait{position:absolute;z-index:2;top:4cqw;left:50%;transform:translateX(-50%);height:calc(100% - 4cqw);width:auto;max-width:none;object-fit:contain;filter:drop-shadow(0 24px 36px rgb(23 23 23/0.16));}
+.ea-figure::after{display:none;}
+.ea-portrait{position:absolute;z-index:2;top:8px;left:0;right:0;margin-inline:auto;height:calc(100% + 96px);width:auto;max-width:none;object-fit:contain;filter:drop-shadow(0 24px 36px rgb(23 23 23/0.16));}
 .ea-intro{grid-area:intro;}
 .ea-intro-roles{display:flex;flex-wrap:wrap;gap:0.75em;font-size:11px;letter-spacing:0.2em;margin-bottom:14px;}
 .ea-intro-headline{font-size:24px;line-height:1.14;letter-spacing:-0.01em;margin-bottom:22px;}
@@ -1536,11 +1587,11 @@ const BLOCK_CSS = `
 .ea-book{grid-area:book;}
 .ea-book-frame{position:relative;aspect-ratio:324/207;border-radius:10px;background:var(--color-ea-paper);container-type:size;}
 .ea-book-caption{margin-top:12px;}
-.ea-socials{grid-area:socials;}
+.ea-socials{grid-area:socials;justify-self:center;}
 @media(min-width:640px){
-  .ea-canvas{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'figure figure''intro right''socials socials';column-gap:32px;}
-  .ea-figure{min-height:460px;}
-  .ea-figure::after{height:48cqw;}
+  .ea-canvas{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'intro figure''socials figure''right right';column-gap:32px;}
+  .ea-figure{min-height:360px;}
+  .ea-socials{justify-self:start;}
 }
 .ea-pad{grid-area:pad;position:relative;}
 .ea-pad-inner{display:flex;flex-direction:column;height:100%;min-height:380px;}

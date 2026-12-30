@@ -1,10 +1,16 @@
 import React from "react";
 
 export const SOCIAL_LINKS = [
-  { name: "GitHub", href: "#contact" },
-  { name: "LinkedIn", href: "#contact" },
-  { name: "Instagram", href: "#contact" },
-  { name: "X", href: "#contact" },
+  { name: "GitHub", href: "https://github.com/Roshinigovindaraj" },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/roshini-govindaraj-233941331?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/itz._rxsh_?cnvx=MTRraThmeGcwZm9kaQ==",
+  },
+  { name: "X", href: "https://x.com/Itz_Rxsh" },
 ] as const;
 
 export function SocialIcon({ name, className = "w-4 h-4" }: { name: string; className?: string }) {

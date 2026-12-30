@@ -6,7 +6,6 @@ import {
   Briefcase,
   Calendar,
   CheckCircle2,
-  Cloud,
   Code2,
   FlaskConical,
   GraduationCap,
@@ -504,7 +503,7 @@ export default function ExperienceSection() {
                 </div>
 
                 <p className="mt-3 font-serif text-xl sm:text-[22px] font-bold leading-snug">
-                  Full-Stack Web Applications &amp; Enterprise ERP Workflows
+                  Full-Stack Web Development &amp; Business Applications
                 </p>
 
                 <div className="mt-6 grid grid-cols-2 gap-4 border-t border-white/20 pt-5">
@@ -512,14 +511,14 @@ export default function ExperienceSection() {
                     <Layers className="h-7 w-7 shrink-0 text-white/85" strokeWidth={1.5} aria-hidden="true" />
                     <div>
                       <p className="font-serif text-2xl font-bold leading-none">5+</p>
-                      <p className="mt-1 text-xs text-white/80">Production Apps</p>
+                      <p className="mt-1 text-xs text-white/80">Projects</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 border-l border-white/20 pl-4">
-                    <Cloud className="h-7 w-7 shrink-0 text-white/85" strokeWidth={1.5} aria-hidden="true" />
+                    <Code2 className="h-7 w-7 shrink-0 text-white/85" strokeWidth={1.5} aria-hidden="true" />
                     <div>
-                      <p className="font-serif text-2xl font-bold leading-none">AWS</p>
-                      <p className="mt-1 text-[11px] text-white/80">S3 · CloudFront · R53</p>
+                      <p className="font-serif text-2xl font-bold leading-none">MERN</p>
+                      <p className="mt-1 text-[11px] text-white/80">Full-Stack Development</p>
                     </div>
                   </div>
                 </div>

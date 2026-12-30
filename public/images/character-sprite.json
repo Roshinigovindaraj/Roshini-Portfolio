@@ -1,0 +1,10 @@
+{
+  "spriteUrl": "/images/character-sprite.webp",
+  "frameCount": 32,
+  "frameWidth": 480,
+  "frameHeight": 720,
+  "sheetWidth": 15360,
+  "sheetHeight": 720,
+  "fps": 8,
+  "defaultFrame": 0
+}

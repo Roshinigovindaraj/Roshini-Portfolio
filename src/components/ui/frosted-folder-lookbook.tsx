@@ -26,8 +26,6 @@ import {
   MapPin,
   Monitor,
   Network,
-  ShieldCheck,
-  TestTube2,
 } from 'lucide-react'
 
 const SPRING = { type: 'spring', stiffness: 320, damping: 25 } as const
@@ -108,60 +106,60 @@ const EDUCATION_FOLDERS: LookbookFolder[] = [
     ],
   },
   {
-    id: 'core-cs',
+    id: 'technical-skills',
     number: '03',
-    label: 'Core CS',
+    label: 'Technical Skills',
     icon: <Cpu className='w-5 h-5' strokeWidth={1.75} />,
     cards: [
       {
-        id: 'cs-1',
-        topLabel: 'Data Structures',
-        topIcon: <BookOpen className='w-4 h-4' />,
-        bottomLabel: 'Algorithms',
+        id: 'ts-1',
+        topLabel: 'Frontend Development',
+        topIcon: <Monitor className='w-4 h-4' />,
+        bottomLabel: 'React · Next.js · UI',
+        bottomIcon: <Code2 className='w-4 h-4' />,
+      },
+      {
+        id: 'ts-2',
+        topLabel: 'Backend Development',
+        topIcon: <Cpu className='w-4 h-4' />,
+        bottomLabel: 'Django REST · Node.js',
         bottomIcon: <Network className='w-4 h-4' />,
       },
       {
-        id: 'cs-2',
-        topLabel: 'Operating System',
-        topIcon: <Code2 className='w-4 h-4' />,
-        bottomLabel: 'Computer Networks',
-        bottomIcon: <Monitor className='w-4 h-4' />,
-      },
-      {
-        id: 'cs-3',
-        topLabel: 'Database Management',
+        id: 'ts-3',
+        topLabel: 'Database & Cloud',
         topIcon: <Database className='w-4 h-4' />,
-        bottomLabel: 'Cyber Security',
-        bottomIcon: <ShieldCheck className='w-4 h-4' />,
+        bottomLabel: 'PostgreSQL · AWS',
+        bottomIcon: <Globe className='w-4 h-4' />,
       },
     ],
   },
   {
-    id: 'coursework',
+    id: 'projects',
     number: '04',
-    label: 'Coursework',
+    label: 'Projects',
     icon: <Layers className='w-5 h-5' strokeWidth={1.75} />,
     cards: [
       {
-        id: 'cw-1',
-        topLabel: 'Object-Oriented',
-        topIcon: <Code2 className='w-4 h-4' />,
-        bottomLabel: 'Programming',
-        bottomIcon: <Cpu className='w-4 h-4' />,
-      },
-      {
-        id: 'cw-2',
-        topLabel: 'Software Testing',
-        topIcon: <TestTube2 className='w-4 h-4' />,
-        bottomLabel: 'Quality Assurance',
-        bottomIcon: <ShieldCheck className='w-4 h-4' />,
-      },
-      {
-        id: 'cw-3',
-        topLabel: 'Web Development',
+        id: 'proj-1',
+        topLabel: 'Corporate Website',
         topIcon: <Globe className='w-4 h-4' />,
-        bottomLabel: 'Full-Stack Systems',
+        bottomLabel: 'E-commerce Development',
         bottomIcon: <Layers className='w-4 h-4' />,
+      },
+      {
+        id: 'proj-2',
+        topLabel: 'ERP Management System',
+        topIcon: <Database className='w-4 h-4' />,
+        bottomLabel: 'Event Booking Application',
+        bottomIcon: <Calendar className='w-4 h-4' />,
+      },
+      {
+        id: 'proj-3',
+        topLabel: 'Client Showcase Platform',
+        topIcon: <Monitor className='w-4 h-4' />,
+        bottomLabel: 'Full-Stack Solutions',
+        bottomIcon: <Code2 className='w-4 h-4' />,
       },
     ],
   },
@@ -169,7 +167,7 @@ const EDUCATION_FOLDERS: LookbookFolder[] = [
 
 export default function FrostedFolderLookbook() {
   const prefersReduced = !!useReducedMotion()
-  const [activeId, setActiveId] = useState<string>('core-cs')
+  const [activeId, setActiveId] = useState<string>('technical-skills')
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null)
 
   const stageRef = useRef<HTMLDivElement>(null)
@@ -320,15 +318,15 @@ export default function FrostedFolderLookbook() {
                         transition={{ ...SPRING, delay: idx * 0.04 }}
                         onMouseEnter={() => setHoveredCardId(card.id)}
                         onMouseLeave={() => setHoveredCardId(null)}
-                        className={`group/card relative rounded-2xl bg-gradient-to-b from-white via-white to-[#FDF6F7] border border-white p-3.5 sm:p-4 flex flex-col justify-between min-h-[164px] sm:min-h-[178px] shadow-[0_14px_32px_-8px_rgba(30,0,8,0.38)] transition-shadow duration-200 ${
+                        className={`group/card relative min-w-0 rounded-2xl bg-gradient-to-b from-white via-white to-[#FDF6F7] border border-white p-2.5 sm:p-4 flex flex-col justify-between min-h-[152px] sm:min-h-[178px] shadow-[0_14px_32px_-8px_rgba(30,0,8,0.38)] transition-shadow duration-200 ${
                           isHovered
                             ? 'z-30 shadow-[0_24px_48px_-8px_rgba(30,0,8,0.5)] ring-2 ring-[#800020]/30'
                             : 'z-10'
                         }`}
                       >
-                        <div className='space-y-1.5'>
+                        <div className='min-w-0 space-y-1.5'>
                           <div
-                            className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors duration-200 ${
+                            className={`w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center transition-colors duration-200 ${
                               isHovered
                                 ? 'bg-[#800020] text-white'
                                 : 'bg-[#800020]/12 text-[#800020]'
@@ -336,16 +334,16 @@ export default function FrostedFolderLookbook() {
                           >
                             {card.topIcon}
                           </div>
-                          <p className='font-serif text-[13px] sm:text-[14px] font-bold leading-snug text-[#141414]'>
+                          <p className='font-serif text-[10px] sm:text-[14px] font-bold leading-snug tracking-tight sm:tracking-normal text-[#141414]'>
                             {card.topLabel}
                           </p>
                         </div>
 
-                        <div className='my-2 h-px w-full bg-[#800020]/15' />
+                        <div className='my-1.5 sm:my-2 h-px w-full bg-[#800020]/15' />
 
-                        <div className='space-y-1.5'>
+                        <div className='min-w-0 space-y-1.5'>
                           <div
-                            className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors duration-200 ${
+                            className={`w-6 h-6 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center transition-colors duration-200 ${
                               isHovered
                                 ? 'bg-[#800020] text-white'
                                 : 'bg-[#800020]/12 text-[#800020]'
@@ -353,7 +351,7 @@ export default function FrostedFolderLookbook() {
                           >
                             {card.bottomIcon}
                           </div>
-                          <p className='text-[12px] sm:text-[13px] font-bold leading-snug text-[#800020]'>
+                          <p className='text-[10px] sm:text-[13px] font-bold leading-snug tracking-tight sm:tracking-normal text-[#800020]'>
                             {card.bottomLabel}
                           </p>
                         </div>

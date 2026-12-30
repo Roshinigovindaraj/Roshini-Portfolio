@@ -190,41 +190,6 @@ const SKILL_TILES: SkillTile[] = [
     ),
   },
   {
-    id: "aws",
-    name: "AWS",
-    category: "Tools & Cloud",
-    logo: (
-      <svg viewBox="0 0 48 48" className="h-14 w-14 sm:h-16 sm:w-16" aria-hidden="true">
-        <text
-          x="24"
-          y="23"
-          textAnchor="middle"
-          fill="#FFFFFF"
-          fontSize="14"
-          fontWeight="700"
-          fontFamily="sans-serif"
-        >
-          aws
-        </text>
-        <path
-          fill="none"
-          stroke="#FF9900"
-          strokeWidth="2.8"
-          strokeLinecap="round"
-          d="M11 29.5c7.5 4.6 18.5 4.6 26 0"
-        />
-        <path
-          fill="none"
-          stroke="#FF9900"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M34 27l3.6 2.1-1.8 3.6"
-        />
-      </svg>
-    ),
-  },
-  {
     id: "github",
     name: "GitHub",
     category: "Tools & Cloud",
@@ -568,7 +533,7 @@ export default function SkillsSection() {
           className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto h-48 w-[86%] rounded-full bg-[#FF6B8B]/15 blur-[70px]"
         />
 
-        <div className="relative mx-auto w-full max-w-[1440px] aspect-[1280/344] min-h-[270px]">
+        <div className="relative left-1/2 w-[740px] -translate-x-1/2 aspect-[1280/344] min-h-[195px] sm:left-0 sm:mx-auto sm:w-full sm:max-w-[1440px] sm:translate-x-0 sm:min-h-[270px]">
           <svg
             viewBox={`0 0 ${VIEWBOX_W} 344`}
             preserveAspectRatio="none"
@@ -681,7 +646,7 @@ export default function SkillsSection() {
                     opacity: isMatch ? 1 : 0.28,
                     zIndex: isTileHovered ? 40 : Math.round(depthScale * 20),
                   }}
-                  className={`absolute w-[10.8%] min-w-[104px] max-w-[144px] aspect-[1/1.16] rounded-xl border p-3 flex flex-col items-center justify-center gap-2.5 transition-[opacity,box-shadow,border-color] duration-200 cursor-pointer ${isTileHovered
+                  className={`absolute w-[10.8%] min-w-[74px] max-w-[144px] aspect-[1/1.16] rounded-xl border p-2 sm:p-3 flex flex-col items-center justify-center gap-1.5 sm:gap-2.5 transition-[opacity,box-shadow,border-color] duration-200 cursor-pointer [&_svg]:h-9 [&_svg]:w-9 sm:[&_svg]:h-14 sm:[&_svg]:w-14 ${isTileHovered
                       ? "bg-[#1E070D] border-[#FFB8C6] shadow-[0_14px_30px_rgba(255,150,175,0.38)]"
                       : "bg-gradient-to-b from-[#1B060B]/95 to-[#0D0205]/95 border-white/15 shadow-[0_8px_20px_rgba(0,0,0,0.45)]"
                     }`}
@@ -689,7 +654,7 @@ export default function SkillsSection() {
                   <div className="flex items-center justify-center">
                     {tile.logo}
                   </div>
-                  <span className="text-xs sm:text-[14px] font-bold tracking-wide text-white text-center leading-tight">
+                  <span className="text-[10px] sm:text-[14px] font-bold tracking-wide text-white text-center leading-tight">
                     {tile.name}
                   </span>
                 </div>

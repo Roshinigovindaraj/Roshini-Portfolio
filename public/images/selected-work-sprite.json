@@ -1,0 +1,10 @@
+{
+  "spriteUrl": "/images/selected-work-sprite.webp",
+  "frameCount": 32,
+  "frameWidth": 480,
+  "frameHeight": 854,
+  "sheetWidth": 15360,
+  "sheetHeight": 854,
+  "fps": 8,
+  "defaultFrame": 0
+}

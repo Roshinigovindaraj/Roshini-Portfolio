@@ -1,5 +1,9 @@
 "use client"
 import * as React from "react"
+import { InteractiveCharacterSprite } from "./interactive-character-sprite"
+import selectedWorkSpriteMeta from "../../../public/images/selected-work-sprite.json"
+import { OpenedProjectFolder } from "./project-folder-details"
+import type { ProjectTechBadge } from "@/data/projects"
 /**
  * HelixRibbonHero — a portfolio hero on a flat colour field. The name lands
  * letter by letter beside a small portrait; scrolling pulls the two lines of
@@ -17,6 +21,12 @@ export type HelixProject = {
   src: string
   /** Caption under the card in the closing grid. */
   title: string
+  url?: string
+  category?: string
+  status?: string
+  summary?: string
+  tech?: ProjectTechBadge[]
+  highlights?: string[]
 }
 export interface HelixRibbonHeroProps {
   /** Stage height. Must be a definite length. */
@@ -339,16 +349,16 @@ export default function HelixRibbonHero({
       // grid
       const cols = mobile ? 2 : 3
       const gx = mobile ? 12 : Math.round(g * 0.9)
-      const gy = mobile ? 22 : Math.round(g * 1.2)
+      const gy = mobile ? 26 : Math.round(g * 1.2)
       const navEl = stage.querySelector(".hrh-nav") as HTMLElement | null
       const navH = navEl ? navEl.offsetHeight : 0
       L.cols = cols
       L.tw = (W - 2 * g - (cols - 1) * gx) / cols
-      L.th = L.tw / 1.5
-      const capRow = 22
+      L.th = mobile ? L.tw / 1.28 : L.tw / 1.5
+      const capRow = variant === "editorial" ? 0 : 22
       const rows = Math.ceil(tiles.length / cols)
       L.gridH = rows * (L.th + capRow) + (rows - 1) * gy
-      L.top = navH + (variant === "editorial" ? (mobile ? 64 : 84) : (mobile ? 12 : g * 0.6))
+      L.top = navH + (variant === "editorial" ? (mobile ? 156 : 84) : (mobile ? 12 : g * 0.6))
       L.slot = tiles.map((_, i) => ({ x: g + (i % cols) * (L.tw + gx), y: Math.floor(i / cols) * (L.th + capRow + gy) }))
       cards.forEach((c) => {
         const img = c.firstElementChild as HTMLElement
@@ -444,8 +454,13 @@ export default function HelixRibbonHero({
       // grid
       const scrollY = gridScroll(p)
       const avail = H - L.top - L.g
-      const landY = H * 0.4
-      const endY = L.gridH <= avail ? L.top + (avail - L.gridH) / 2 : H - L.g - L.gridH
+      const isMobileView = W < 640
+      const landY = isMobileView ? L.top + 12 : H * 0.4
+      const endY = isMobileView
+        ? L.top + Math.max(0, (avail - L.gridH) * 0.35)
+        : L.gridH <= avail
+          ? L.top + (avail - L.gridH) / 2
+          : H - L.g - L.gridH
       const baseY = landY + (endY - landY) * scrollY
       for (let i = 0; i < cards.length; i++) {
         const el = cards[i]
@@ -576,6 +591,7 @@ export default function HelixRibbonHero({
   const restWords = greeting.slice(firstWord.length)
   return (
     <section
+      id="projects"
       ref={rootRef}
       className={"hrh-root" + (className ? " " + className : "")}
       style={{ height: "calc(" + height + " * " + (screens + 1) + ")", ["--hrh-bg" as string]: background, ["--hrh-fg" as string]: foreground }}
@@ -675,11 +691,16 @@ export default function HelixRibbonHero({
                       className="relative h-full w-full"
                       style={{ clipPath: "inset(-48px 0px 0px 0px round 0 0 9999px 9999px)" }}
                     >
-                      <img
-                        src={portrait}
+                      <InteractiveCharacterSprite
+                        trackingTargetRef={stageRef}
+                        started
+                        reduceMotion={false}
+                        delay={0}
                         alt={portraitAlt}
-                        className="h-full w-full origin-bottom object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.06]"
-                        draggable={false}
+                        fallbackSrc={portrait}
+                        metadata={selectedWorkSpriteMeta}
+                        disableEntrance
+                        className="relative mx-auto h-full w-full origin-bottom object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                       />
                     </div>
                   </div>
@@ -705,7 +726,10 @@ export default function HelixRibbonHero({
           <div
             ref={edGridHeadRef}
             style={{ opacity: 0 }}
-            className="pointer-events-none absolute inset-x-0 top-5 z-5 mx-auto flex max-w-6xl flex-col items-center px-6 text-center sm:top-7"
+            className={
+              "pointer-events-none absolute inset-x-0 top-20 z-5 mx-auto flex max-w-6xl flex-col items-center px-6 text-center transition-opacity duration-300 sm:top-7 " +
+              (openFolderIdx !== null ? "!opacity-0" : "")
+            }
           >
             <span className="text-[11px] font-bold tracking-[0.24em] text-white/75 uppercase">
               Portfolio Archive
@@ -715,7 +739,15 @@ export default function HelixRibbonHero({
             </h2>
           </div>
         )}
-        <div ref={gridRef} className="hrh-grid">
+        <div
+          ref={gridRef}
+          className={
+            "hrh-grid transition-all duration-300 " +
+            (variant === "editorial" && openFolderIdx !== null
+              ? "pointer-events-none scale-95 opacity-0"
+              : "")
+          }
+        >
           {tiles.map((pr, i) => {
             const isFolderOpen = openFolderIdx === i
             return (
@@ -764,18 +796,20 @@ export default function HelixRibbonHero({
                     {/* Front Frosted-Glass Flap */}
                     <div
                       className={
-                        "absolute inset-x-0 bottom-0 z-20 flex h-[44%] flex-col justify-between rounded-2xl border border-white/35 bg-white/15 p-3.5 text-white shadow-[0_12px_30px_-10px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.45)] backdrop-blur-md transition-transform duration-300 " +
-                        (isFolderOpen ? "translate-y-1" : "group-hover:translate-y-0.5")
+                        "absolute inset-x-0 bottom-0 z-20 flex h-[46%] flex-col justify-between rounded-2xl border p-2.5 text-white backdrop-blur-md transition-all duration-300 sm:h-[44%] sm:p-3.5 " +
+                        (isFolderOpen
+                          ? "translate-y-1 border-pink-300/90 bg-white/20 shadow-[0_0_28px_rgba(255,155,190,0.55),inset_0_1px_0_rgba(255,255,255,0.55)]"
+                          : "border-white/35 bg-white/15 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.45)] group-hover:translate-y-0.5")
                       }
                     >
-                      <span className="inline-block w-fit rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-white/90 uppercase">
+                      <span className="inline-block w-fit rounded-full bg-white/15 px-2 py-0.5 text-[9px] font-semibold tracking-wider text-white/90 uppercase sm:px-2.5 sm:text-[10px]">
                         Project {String(i + 1).padStart(2, "0")}
                       </span>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="truncate font-serif text-sm font-bold text-white sm:text-base">
+                      <div className="flex items-center justify-between gap-1.5 sm:gap-2">
+                        <span className="truncate font-serif text-xs font-bold text-white sm:text-base">
                           {pr.title}
                         </span>
-                        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-bold text-[#800020] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                        <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[10px] font-bold text-[#800020] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-6 sm:w-6 sm:text-[11px]">
                           ↗
                         </span>
                       </div>
@@ -786,7 +820,7 @@ export default function HelixRibbonHero({
                     <img src={pr.src} alt={pr.title} width={720} height={480} style={{ maxWidth: "none" }} loading="lazy" draggable={false} />
                   </div>
                 )}
-                <div className="hrh-cap" style={{ opacity: 0 }}>
+                <div className="hrh-cap" style={{ opacity: 0, display: variant === "editorial" ? "none" : undefined }}>
                   <span>{pr.title}</span>
                   <span>
                     {i + 1}/{tiles.length}
@@ -796,6 +830,25 @@ export default function HelixRibbonHero({
             )
           })}
         </div>
+        {variant === "editorial" && openFolderIdx !== null && tiles[openFolderIdx] && (
+          <div className="absolute inset-0 z-30 flex flex-col overflow-y-auto bg-[#800020]/95 px-4 pt-20 pb-8 backdrop-blur-md sm:px-8 sm:py-8">
+            <div className="mx-auto my-auto w-full max-w-6xl">
+              <div className="mb-6 text-center">
+                <span className="text-[11px] font-bold tracking-[0.24em] text-white/75 uppercase">
+                  Portfolio Archive
+                </span>
+                <h2 className="mt-1 font-serif text-2xl font-bold text-white sm:text-3xl">
+                  Projects I&apos;ve <span className="italic text-[#F8EDF1]">Done</span>
+                </h2>
+              </div>
+
+              <OpenedProjectFolder
+                project={tiles[openFolderIdx]}
+                onClose={() => setOpenFolderIdx(null)}
+              />
+            </div>
+          </div>
+        )}
         <div ref={footRef} className="hrh-foot" style={variant === "editorial" ? { visibility: "hidden", pointerEvents: "none" } : undefined}>
           <p className="hrh-bio hrh-fade">{bio}</p>
           <span className="hrh-hint hrh-fade">{scrollHint}</span>
