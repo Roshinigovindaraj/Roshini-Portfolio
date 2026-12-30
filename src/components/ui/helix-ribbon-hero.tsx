@@ -831,7 +831,7 @@ export default function HelixRibbonHero({
           })}
         </div>
         {variant === "editorial" && openFolderIdx !== null && tiles[openFolderIdx] && (
-          <div className="absolute inset-0 z-30 flex flex-col overflow-y-auto bg-[#800020]/95 px-4 pt-20 pb-16 backdrop-blur-md sm:px-8 sm:py-8">
+          <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#800020]/98 px-4 pt-20 pb-16 backdrop-blur-md sm:px-8 sm:py-10">
             <div className="mx-auto my-auto w-full max-w-6xl">
               <div className="mb-6 text-center">
                 <span className="text-[11px] font-bold tracking-[0.24em] text-white/75 uppercase">
